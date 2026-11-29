@@ -1,6 +1,12 @@
 "use client";
 import * as Comlink from "comlink";
-import type { PyodideApi } from "./pyodide.worker";
+
+// Shape of the API exposed by workers/pyodide.worker.mjs (served from public/py/).
+interface PyodideApi {
+  init(indexURL: string, onStatus?: (message: string) => void): Promise<string>;
+  run(modelFile: string, csv: string, config: Record<string, unknown>): Promise<string>;
+  predict(sessionId: string, entry: Record<string, unknown>): Promise<string>;
+}
 
 export const PYODIDE_URL = process.env.NEXT_PUBLIC_PYODIDE_URL ?? "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
@@ -39,7 +45,10 @@ let remote: Comlink.Remote<PyodideApi> | null = null;
 
 function pyodideRemote() {
   if (!remote) {
-    worker = new Worker(new URL("./pyodide.worker.ts", import.meta.url), { type: "module", name: "provlepsi-python" });
+    // A plain URL string on purpose: if the bundler saw `new URL(..., import.meta.url)`
+    // it would rebuild this as a classic worker, which Pyodide refuses to run in.
+    const url = `${BASE_PATH}/py/pyodide.worker.mjs`;
+    worker = new Worker(url, { type: "module", name: "provlepsi-python" });
     remote = Comlink.wrap<PyodideApi>(worker);
   }
   return remote;
@@ -56,7 +65,7 @@ export const pyodideEngine: PythonEngine = {
   kind: "pyodide",
   init: async (onStatus) => {
     try {
-      return await pyodideRemote().init(PYODIDE_URL, BASE_PATH, Comlink.proxy(onStatus));
+      return await pyodideRemote().init(PYODIDE_URL, Comlink.proxy(onStatus));
     } catch (e) {
       const why = e instanceof Error ? e.message : String(e);
       throw new Error(
