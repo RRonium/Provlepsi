@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Roboto_Mono, Silkscreen, Sora } from "next/font/google";
+import { Geist, Roboto_Mono, Sora } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const robotoMono = Roboto_Mono({ variable: "--font-roboto-mono", subsets: ["latin"] });
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["200", "300", "400"] });
-const silkscreen = Silkscreen({ variable: "--font-silkscreen", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: "Prόvlepsi AI · Time-series AutoML studio",
@@ -19,7 +18,7 @@ const themeScript = `try{var s=JSON.parse(localStorage.getItem("provlepsi-settin
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${robotoMono.variable} ${sora.variable} ${silkscreen.variable} antialiased`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${robotoMono.variable} ${sora.variable} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

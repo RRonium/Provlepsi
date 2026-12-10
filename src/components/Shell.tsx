@@ -4,7 +4,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { STEPS, useStudio, type Step } from "@/store/studio";
 import { cx } from "./ui";
 import { LogoMark } from "./DotLogo";
-import { Barcode, Timecode } from "./Hud";
 import { EngineMenu } from "./EngineMenu";
 
 export function Logo({ onClick }: { onClick?: () => void }) {
@@ -92,15 +91,7 @@ export function Shell({ children, onHome }: { children: ReactNode; onHome?: () =
       <main className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-8 sm:px-6 sm:py-10">{children}</main>
       <footer className="border-t border-line">
         <div className="hud-label mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 !text-[9.5px] text-faint sm:px-6">
-          <span className="flex items-center gap-4 text-muted">
-            <Barcode />
-            <Timecode className="text-[16px] text-fg" />
-            <span className="leading-[1.35]">
-              Prόvlepsi / v2.0
-              <br />
-              <span className="text-faint">IDEAS, ISI Kolkata internship project</span>
-            </span>
-          </span>
+          <span>Prόvlepsi AI · IDEAS, ISI Kolkata internship project</span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="size-3.5 text-good" /> Your data never leaves this device. Parsing, cleaning and training all run locally.
           </span>

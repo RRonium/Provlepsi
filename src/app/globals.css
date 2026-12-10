@@ -87,7 +87,6 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
   --font-display: var(--font-sora), var(--font-geist-sans), sans-serif;
-  --font-pixel: var(--font-silkscreen), ui-monospace, monospace;
   --shadow-panel: var(--shadow);
 }
 

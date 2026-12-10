@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useStudio } from "@/store/studio";
 import { DotLogo, LogoMark } from "./DotLogo";
-import { Barcode, Gauge, TabPanel, Timecode } from "./Hud";
+import { Gauge, TabPanel } from "./Hud";
 import { cx } from "./ui";
 
 const PHASES = ["Raw series", "Fitting", "Forecast"] as const;
@@ -149,18 +149,7 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
         Press <kbd className="bg-white/15 px-2 py-0.5 font-mono text-white">Enter</kbd> to open studio
       </button>
 
-      <div className="hud-label absolute bottom-6 left-[max(3vw,16px)] z-10 flex items-center gap-4 text-[#cfd2d6]">
-        <Barcode />
-        <span className="max-sm:hidden">✕</span>
-        <span className="max-sm:hidden">◎</span>
-        <Timecode className="text-[22px] max-sm:text-[18px]" />
-        <span className="leading-[1.35]">
-          Prόvlepsi / v2.0
-          <br />
-          <span className="text-faint">Time-series AutoML studio</span>
-        </span>
-      </div>
-      <p className="hud-label absolute right-[max(3vw,16px)] bottom-6 z-10 hidden max-w-[300px] text-right !text-[9.5px] leading-relaxed text-faint md:block">
+      <p className="hud-label absolute inset-x-0 bottom-6 z-10 hidden text-center !text-[9.5px] leading-relaxed text-faint md:block">
         Your data never leaves this device. Parsing, cleaning and training all run in this tab.
       </p>
     </section>
