@@ -54,8 +54,8 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
   const engineKind = useStudio((s) => s.engineKind);
   const series = useDemoSeries();
   const log = useDemoLog();
-  const [phase, setPhase] = useState<{ p: 0 | 1 | 2; model: string }>({ p: 0, model: "" });
-  const onPhase = useCallback((p: 0 | 1 | 2, model: string) => setPhase({ p, model }), []);
+  const [phase, setPhase] = useState<{ p: 0 | 1 | 2 }>({ p: 0 });
+  const onPhase = useCallback((p: 0 | 1 | 2) => setPhase({ p }), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -73,11 +73,12 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
   return (
     <section data-theme="dark" className="relative h-svh min-h-[620px] overflow-hidden bg-[#050506] text-fg">
       <div className="pointer-events-none absolute inset-y-0 left-1/2 w-[min(46vw,640px)] -translate-x-1/2 bg-[linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01)_60%,transparent)]" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[9%] text-center font-display text-[clamp(64px,15vw,230px)] leading-none font-extralight whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.07)]"
-      >
-        PRÓVLEPSI
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[9%] text-center font-display text-[clamp(60px,14vw,220px)] leading-none font-bold tracking-[-0.02em] whitespace-nowrap">
+        <span className="text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.08)]">PRÓVLEPSI</span>
+        {/* the same word, brighter, revealed only where the moving light band passes */}
+        <span className="sheen absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05))] bg-clip-text text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.7)]">
+          PRÓVLEPSI
+        </span>
       </div>
 
       <div className="absolute inset-0">
@@ -139,7 +140,6 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
 
       <div className="hud-label absolute top-[78%] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-muted max-sm:top-auto max-sm:bottom-[22%]">
         ■ <b className="font-medium text-fg">{PHASES[phase.p]}</b>
-        {phase.p === 0 ? " · 48 points" : ` · ${phase.p === 2 ? "+28 steps · " : ""}${phase.model}`}
       </div>
 
       <button

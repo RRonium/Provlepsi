@@ -84,9 +84,9 @@
   --color-warn: var(--warn);
   --color-chrome: var(--chrome);
   --color-chrome-fg: var(--chrome-fg);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
-  --font-display: var(--font-sora), var(--font-geist-sans), sans-serif;
+  --font-display: var(--font-inter-tight), ui-sans-serif, sans-serif;
   --shadow-panel: var(--shadow);
 }
 
@@ -217,4 +217,19 @@ input[type="range"] {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Light sweeping across the background wordmark */
+@keyframes sheen {
+  0% { mask-position: 120% 0; }
+  45%, 100% { mask-position: -20% 0; }
+}
+.sheen {
+  mask-image: linear-gradient(100deg, transparent 0%, transparent 38%, #000 50%, transparent 62%, transparent 100%);
+  mask-size: 250% 100%;
+  mask-repeat: no-repeat;
+  animation: sheen 7s cubic-bezier(.45,.05,.35,1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheen { animation: none; mask-position: -20% 0; }
 }
