@@ -18,8 +18,8 @@ export type Member = {
 export const TEAM: Member[] = [
   {
     name: "Sannidhya Biswas",
-    primary: ["Machine Learning", "AI Engineering"],
-    tags: ["Finance", "Web Development"],
+    primary: ["Machine Learning", "AI Engineering", "Full-Stack Dev"],
+    tags: [],
     bio: "Brought the forecasting models to your browser, then built the studio around them.",
     photo: `${BASE}/team/ron.jpg`,
     linkedin: "https://www.linkedin.com/in/sannidhya-biswas-2726193ab",
