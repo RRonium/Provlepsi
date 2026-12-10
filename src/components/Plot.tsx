@@ -51,15 +51,15 @@ export function Plot({
         autosize: true,
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(0,0,0,0)",
-        font: { family: "var(--font-geist-sans), system-ui, sans-serif", color: muted, size: 12 },
+        font: { family: "Roboto Mono, var(--font-roboto-mono), ui-monospace, monospace", color: muted, size: 11 },
         margin: { l: 56, r: 16, t: 16, b: 44 },
         hovermode: "x unified",
-        hoverlabel: { bgcolor: cssVar("--panel"), bordercolor: cssVar("--border-strong"), font: { color: fg } },
+        hoverlabel: { bgcolor: cssVar("--panel-2"), bordercolor: cssVar("--border-strong"), font: { color: fg, family: "Roboto Mono, ui-monospace, monospace", size: 11 } },
         legend: { orientation: "h", y: 1.12, x: 0, font: { color: muted } },
         colorway: SERIES_COLORS,
         ...layout,
-        xaxis: { gridcolor: grid, zerolinecolor: grid, linecolor: grid, ...(layout?.xaxis ?? {}) },
-        yaxis: { gridcolor: grid, zerolinecolor: grid, linecolor: grid, ...(layout?.yaxis ?? {}) },
+        xaxis: { gridcolor: grid, griddash: "dot", zerolinecolor: cssVar("--border-strong"), linecolor: cssVar("--border-strong"), ticks: "outside", tickcolor: cssVar("--border-strong"), ticklen: 4, showline: true, ...(layout?.xaxis ?? {}) },
+        yaxis: { gridcolor: grid, griddash: "dot", zerolinecolor: cssVar("--border-strong"), linecolor: cssVar("--border-strong"), ...(layout?.yaxis ?? {}) },
       };
       void Plotly.react(el, data, base, {
         responsive: true,
@@ -82,7 +82,7 @@ export function Plot({
 
   return (
     <div className={cx("relative", className)} style={{ minHeight: height }}>
-      {!ready && <div className="shimmer absolute inset-x-5 rounded-xl" style={{ height: height - 20 }} />}
+      {!ready && <div className="shimmer absolute inset-x-5" style={{ height: height - 20 }} />}
       <div ref={ref} className="w-full" />
     </div>
   );
