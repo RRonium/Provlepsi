@@ -131,9 +131,12 @@ export function ModelsStep() {
             const models = visible.filter((m) => m.family === f);
             return (
               <section key={f}>
-                <div className="mb-3 flex items-baseline justify-between gap-3">
-                  <h2 className="text-[15px] font-semibold">{FAMILY_LABEL[f].title}</h2>
-                  <span className="font-mono text-[11px] text-faint">{FAMILY_LABEL[f].runtime}</span>
+                <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-line pb-2">
+                  <h2 className="hud-label flex items-center gap-2 text-fg">
+                    <span className="inline-block size-1.5 bg-chrome" />
+                    {FAMILY_LABEL[f].title}
+                  </h2>
+                  <span className="hud-label !text-[9.5px] text-faint">{FAMILY_LABEL[f].runtime}</span>
                 </div>
                 <div className="grid gap-3 lg:grid-cols-2">
                   {models.map((m) => (
@@ -147,8 +150,8 @@ export function ModelsStep() {
 
         <aside className="space-y-4 xl:sticky xl:top-24 xl:self-start">
           <Card className="p-5">
-            <div className="flex items-center gap-2 text-[13px] font-semibold">
-              <SlidersHorizontal className="size-4 text-accent" /> Run setup
+            <div className="hud-label flex items-center gap-2 text-fg">
+              <SlidersHorizontal className="size-3.5 text-muted" /> Run setup
             </div>
             <dl className="mt-4 space-y-2.5 text-[13px]">
               {[

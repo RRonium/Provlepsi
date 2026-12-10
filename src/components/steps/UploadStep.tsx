@@ -65,8 +65,8 @@ export function UploadStep() {
         <Badge tone="accent" className="mb-5">
           <Lock className="size-3" /> Private by design
         </Badge>
-        <h1 className="text-[34px] leading-[1.08] font-semibold tracking-tight sm:text-[46px]">
-          Forecast your time series <span className="text-accent">without sending it anywhere.</span>
+        <h1 className="font-display text-[34px] leading-[1.06] font-light tracking-tight text-balance sm:text-[50px]">
+          Forecast your time series <span className="text-muted">without sending it anywhere.</span>
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
           Drop in a CSV and Prόvlepsi profiles it, lets you choose how to clean it, and trains classical, machine-learning and
@@ -78,9 +78,9 @@ export function UploadStep() {
             { icon: <Sparkles className="size-4" />, t: "14 models", d: "ARIMA to Transformers" },
             { icon: <Brain className="size-4" />, t: "Your GPU", d: "TensorFlow.js + Pyodide" },
           ].map((f) => (
-            <div key={f.t} className="rounded-xl border border-line bg-panel/70 p-3.5">
-              <div className="text-accent">{f.icon}</div>
-              <div className="mt-2 text-[13px] font-medium">{f.t}</div>
+            <div key={f.t} className="hud-corners border border-line bg-panel/70 p-3.5">
+              <div className="text-muted">{f.icon}</div>
+              <div className="hud-label mt-2.5 text-fg">{f.t}</div>
               <div className="text-[12px] text-muted">{f.d}</div>
             </div>
           ))}
@@ -109,7 +109,7 @@ export function UploadStep() {
               dragging ? "border-accent bg-accent-soft" : "border-line hover:border-line-strong hover:bg-panel-2/50",
             )}
           >
-            <div className={cx("grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent transition", dragging && "scale-110")}>
+            <div className={cx("grid size-14 place-items-center border border-line-strong text-fg transition", dragging && "scale-110 text-accent")}>
               <UploadCloud className="size-7" />
             </div>
             <div className="mt-4 text-[15px] font-medium">{busy ? `Reading ${busy}…` : "Drop a CSV here, or click to browse"}</div>
@@ -120,7 +120,7 @@ export function UploadStep() {
         {error && <Callout tone="bad">{error}</Callout>}
 
         <div>
-          <div className="mb-2.5 flex items-center gap-2 text-[12px] font-medium tracking-wide text-faint uppercase">
+          <div className="hud-label mb-2.5 flex items-center gap-2 text-faint">
             <FileSpreadsheet className="size-3.5" /> Try a sample
           </div>
           <div className="grid gap-2.5 sm:grid-cols-3">
@@ -131,7 +131,7 @@ export function UploadStep() {
                   const text = s.build();
                   void ingest(text, `${s.name} (synthetic).csv`, text.length, `sample_${s.id}`, false);
                 }}
-                className="group rounded-xl border border-line bg-panel p-3.5 text-left transition hover:-translate-y-0.5 hover:border-accent"
+                className="group hud-corners glass border border-line p-3.5 text-left transition hover:-translate-y-0.5 hover:border-line-strong"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[13px] font-medium">{s.name}</span>
@@ -148,7 +148,7 @@ export function UploadStep() {
 
         {recent.length > 0 && (
           <div>
-            <div className="mb-2.5 flex items-center gap-2 text-[12px] font-medium tracking-wide text-faint uppercase">
+            <div className="hud-label mb-2.5 flex items-center gap-2 text-faint">
               <Database className="size-3.5" /> Saved in this browser
             </div>
             <Card className="divide-y divide-[var(--border)] overflow-hidden">
