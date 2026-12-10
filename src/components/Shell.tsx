@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { Check, Cpu, Moon, ShieldCheck, Sun } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { STEPS, useStudio, type Step } from "@/store/studio";
@@ -91,7 +92,12 @@ export function Shell({ children, onHome }: { children: ReactNode; onHome?: () =
       <main className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-8 sm:px-6 sm:py-10">{children}</main>
       <footer className="border-t border-line">
         <div className="hud-label mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 !text-[9.5px] text-faint sm:px-6">
-          <span>Prόvlepsi AI · IDEAS, ISI Kolkata internship project</span>
+          <span>
+            Prόvlepsi AI · IDEAS, ISI Kolkata internship project ·{" "}
+            <Link href="/about/" className="text-muted underline-offset-4 transition hover:text-fg hover:underline">
+              Dev team
+            </Link>
+          </span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="size-3.5 text-good" /> Your data never leaves this device. Parsing, cleaning and training all run locally.
           </span>
