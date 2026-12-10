@@ -1,5 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="9" fill="#ff7a45"/>
-  <path d="M6 21.5 11 16l4 3.5 5-7" stroke="#160a04" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M20 12.5 26 8" stroke="#160a04" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="1.5 3.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#9aa0a8"/><stop offset="1" stop-color="#3a3d43"/></radialGradient>
+    <radialGradient id="e" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".5" stop-color="#ff7a45"/><stop offset="1" stop-color="#b8420f"/></radialGradient>
+    <radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a45" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#08090b"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="13.3" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
+  <circle cx="45" cy="21.5" r="11" fill="url(#g)"/>
+  <g fill="url(#c)" stroke="#d8dce1" stroke-width=".8">
+    <circle cx="11" cy="45" r="5.2"/>
+    <circle cx="21.5" cy="33.5" r="5.2"/>
+    <circle cx="30" cy="40.8" r="5.2"/>
+    <circle cx="40.5" cy="26.2" r="5.2"/>
+  </g>
+  <g fill="url(#e)">
+    <circle cx="47" cy="21.5" r="3.4"/>
+    <circle cx="53" cy="16.8" r="3.4"/>
+  </g>
 </svg>
