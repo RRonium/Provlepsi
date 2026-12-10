@@ -66,7 +66,7 @@ function Card({ m, i, d, onPick }: { m: Member; i: number; d: number; onPick: ()
           <>
             {/* grayscale halftone base */}
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized */}
-            <img src={m.photo} alt={`${m.name}, ${m.role}`} draggable={false} className="absolute inset-0 size-full object-cover [filter:grayscale(1)_contrast(1.15)_brightness(.72)]" />
+            <img src={m.photo} alt={m.name} draggable={false} className="absolute inset-0 size-full object-cover [filter:grayscale(1)_contrast(1.15)_brightness(.72)]" />
             {/* colour pass revealed top-down by the scan line when the card becomes active */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -96,20 +96,24 @@ function Card({ m, i, d, onPick }: { m: Member; i: number; d: number; onPick: ()
         <div className="hud-label pointer-events-none absolute top-3 left-3 !text-[9px] text-white/50">
           {String(i + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}
         </div>
-        <div className="pointer-events-none absolute top-3 right-3 flex items-center gap-1.5">
-          <i className={cx("size-1.5 rounded-full", active ? "bg-accent shadow-[0_0_8px_var(--accent)]" : "bg-white/30")} />
-          <span className="hud-label !text-[9px] text-white/50">{active ? "Live" : "Idle"}</span>
-        </div>
 
         <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-4">
           <div className="hud-label flex items-center gap-2 !text-[10px] whitespace-nowrap text-white/70">
             <i className="size-2 bg-white/80" />
             Log {m.log} <span className="animate-pulse">_</span>
           </div>
-          <p className="hud-label max-w-[52%] text-right !text-[8.5px] leading-[1.35] text-white/60">{m.note}</p>
+          <p className="hud-label max-w-[56%] text-right !text-[8.5px] leading-[1.5] text-white/60">{[...m.primary, ...m.tags].join(" / ")}</p>
         </div>
       </div>
     </article>
+  );
+}
+
+function Social({ href, label }: { href: string; label: string }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="hud-cut hud-label inline-flex h-10 items-center gap-2 bg-chrome bg-[linear-gradient(180deg,rgba(255,255,255,.18),transparent_55%)] px-4 !text-[11px] font-medium text-chrome-fg transition hover:brightness-110">
+      {label} <ArrowUpRight className="size-3.5" />
+    </a>
   );
 }
 
@@ -157,10 +161,15 @@ export function About() {
 
       <header className="relative z-10 mx-auto mt-2 max-w-[1100px] px-4 text-center">
         <div className="hud-label text-faint">Crew manifest · Section 07</div>
-        <h1 className="mt-4 font-display text-[clamp(38px,7vw,96px)] leading-[.92] font-semibold tracking-[-0.035em] uppercase">
-          The people behind
-          <br />
-          <span className="bg-[linear-gradient(180deg,#e4e6e9,#6d7178)] bg-clip-text text-transparent">the forecast</span>
+        <h1 className="mt-5 font-display font-light uppercase">
+          <span className="block text-[clamp(15px,1.7vw,22px)] tracking-[0.32em] text-muted">The people behind</span>
+          {/* same outlined wordmark and moving sheen as the landing hero */}
+          <span className="relative mt-3 block text-[clamp(44px,8vw,112px)] leading-none font-bold tracking-[0.06em] whitespace-nowrap">
+            <span className="text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.14)]">PRÓVLEPSI</span>
+            <span aria-hidden className="sheen absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05))] bg-clip-text text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.7)]">
+              PRÓVLEPSI
+            </span>
+          </span>
         </h1>
       </header>
 
@@ -201,31 +210,30 @@ export function About() {
       </div>
 
       {/* detail strip */}
-      <section aria-live="polite" className="relative z-10 mx-auto mb-14 grid max-w-[1100px] gap-6 border-y border-line px-4 py-6 sm:px-6 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-10">
+      <section aria-live="polite" className="relative z-10 mx-auto mb-14 grid max-w-[1100px] gap-6 border-y border-line px-4 py-6 sm:px-6 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
         <div className="flex items-center gap-5">
           <div className="font-mono text-[44px] leading-none tracking-tight text-fg tabular">{String(active + 1).padStart(2, "0")}</div>
-          <div>
-            <div className="text-[22px] leading-tight font-semibold tracking-tight">{m.name}</div>
-            <div className="hud-label mt-1 text-accent">{m.role}</div>
+          <div key={active} className="animate-[fadeIn_.4s_ease-out]">
+            <div className="text-[clamp(22px,2.6vw,30px)] leading-tight font-semibold tracking-tight">{m.name}</div>
+            <div className="hud-label mt-1.5 !text-[11.5px] text-accent">{m.primary.join(" · ")}</div>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {m.tags.map((f) => (
+                <span key={f} className="hud-label border border-line px-2 py-1 !text-[9.5px] text-muted">
+                  {f}
+                </span>
+              ))}
+            </div>
+            <p className="mt-3 max-w-[60ch] text-[14.5px] leading-relaxed text-muted">{m.bio}</p>
           </div>
         </div>
-        <div key={active} className="animate-[fadeIn_.4s_ease-out]">
-          <p className="max-w-[56ch] text-[14.5px] leading-relaxed text-muted">{m.bio}</p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {m.focus.map((f) => (
-              <span key={f} className="hud-label border border-line px-2 py-1 !text-[9.5px] text-muted">
-                {f}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          {m.linkedin ? (
-            <a href={m.linkedin} target="_blank" rel="noreferrer" className="hud-cut hud-label inline-flex h-10 items-center gap-2 bg-chrome bg-[linear-gradient(180deg,rgba(255,255,255,.18),transparent_55%)] px-4 !text-[11px] font-medium text-chrome-fg transition hover:brightness-110">
-              LinkedIn <ArrowUpRight className="size-3.5" />
-            </a>
+        <div className="flex flex-wrap items-center gap-2 ">
+          {m.linkedin || m.github ? (
+            <>
+              {m.linkedin && <Social href={m.linkedin} label="LinkedIn" />}
+              {m.github && <Social href={m.github} label="GitHub" />}
+            </>
           ) : (
-            <span className="hud-label inline-flex h-10 items-center border border-dashed border-line px-4 !text-[10px] text-faint">LinkedIn soon</span>
+            <span className="hud-label inline-flex h-10 items-center border border-dashed border-line px-4 !text-[10px] text-faint">Socials soon</span>
           )}
           <button onClick={() => go(-1)} aria-label="Previous member" className="grid size-10 place-items-center border border-line text-muted transition hover:border-line-strong hover:text-fg">
             <ArrowLeft className="size-4" />
@@ -234,7 +242,7 @@ export function About() {
             <ArrowRight className="size-4" />
           </button>
         </div>
-        <div className="flex gap-1.5 md:col-span-3">
+        <div className="flex gap-1.5 md:col-span-2">
           {TEAM.map((t, i) => (
             <button key={t.name} onClick={() => setActive(i)} aria-label={`Show ${t.name}`} className="relative h-[3px] flex-1 overflow-hidden bg-white/10">
               {i === active && <span key={`${active}-${paused}`} className={cx("absolute inset-0 origin-left bg-fg", paused ? "scale-x-100" : "animate-[fill_7s_linear_both]")} />}

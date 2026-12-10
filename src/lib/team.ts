@@ -2,50 +2,31 @@ const BASE = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
 
 export type Member = {
   name: string;
-  role: string;
-  /** Short line printed on the card, like a dossier note. */
-  note: string;
+  /** Main domains, shown in ember under the name. */
+  primary: string[];
+  /** Other domains, shown after the main ones. */
+  tags: string[];
+  /** One-line bio under the tags. */
   bio: string;
-  focus: string[];
   photo?: string;
   linkedin?: string;
+  github?: string;
   log: string;
 };
 
-// Sample entries: swap in real names, roles, photos (public/team/*.jpg) and LinkedIn URLs.
+// Slots 2-4 are samples: swap in real names, tags, photos (public/team/*.jpg) and socials.
 export const TEAM: Member[] = [
   {
-    name: "Ron",
-    role: "Lead developer",
-    note: "Builds the studio end to end: UI, engines and the forecasting pipeline.",
-    bio: "Turned five standalone model scripts into a browser-native AutoML studio. Owns the interface, the Pyodide engine and deployment.",
-    focus: ["Frontend", "Pyodide", "AutoML"],
+    name: "Sannidhya Biswas",
+    primary: ["Machine Learning", "AI Engineering"],
+    tags: ["Finance", "Web Development"],
+    bio: "Brought the forecasting models to your browser, then built the studio around them.",
     photo: `${BASE}/team/ron.jpg`,
-    linkedin: "https://www.linkedin.com/",
+    linkedin: "https://www.linkedin.com/in/sannidhya-biswas-2726193ab",
+    github: "https://github.com/RRonium",
     log: "01R AI",
   },
-  {
-    name: "Member 02",
-    role: "Models & research",
-    note: "Sample profile. Regression and tree models, tuning and validation.",
-    bio: "Sample profile. Replace with this member's bio, role and LinkedIn link once the photo is in.",
-    focus: ["Regression", "Validation"],
-    log: "289 G",
-  },
-  {
-    name: "Member 03",
-    role: "Data & preprocessing",
-    note: "Sample profile. Cleaning, feature lags and time-series splits.",
-    bio: "Sample profile. Replace with this member's bio, role and LinkedIn link once the photo is in.",
-    focus: ["Data", "Features"],
-    log: "567 G",
-  },
-  {
-    name: "Member 04",
-    role: "Time-series & deep learning",
-    note: "Sample profile. ARIMA, LSTM and forecast evaluation.",
-    bio: "Sample profile. Replace with this member's bio, role and LinkedIn link once the photo is in.",
-    focus: ["ARIMA", "LSTM"],
-    log: "314 F",
-  },
+  { name: "Member 02", primary: ["Main domain"], tags: ["Sample tag"], bio: "Sample bio. One line on what this member built.", log: "289 G" },
+  { name: "Member 03", primary: ["Main domain"], tags: ["Sample tag"], bio: "Sample bio. One line on what this member built.", log: "567 G" },
+  { name: "Member 04", primary: ["Main domain"], tags: ["Sample tag"], bio: "Sample bio. One line on what this member built.", log: "314 F" },
 ];

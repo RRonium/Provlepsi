@@ -1,9 +1,9 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { useStudio } from "@/store/studio";
 import { DotLogo, LogoMark } from "./DotLogo";
 import { Gauge, TabPanel } from "./Hud";
+import { Rover } from "./Rover";
 import { cx } from "./ui";
 
 const PHASES = ["Raw series", "Fitting", "Forecast"] as const;
@@ -139,27 +139,20 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
         </div>
       </TabPanel>
 
-      <div className="hud-label absolute top-[78%] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-muted max-sm:top-auto max-sm:bottom-[22%]">
+      <div className="hud-label absolute bottom-[calc(max(9.5%,150px)+64px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-muted max-sm:bottom-[220px]">
         ■ <b className="font-medium text-fg">{PHASES[phase.p]}</b>
       </div>
 
       <button
         onClick={onEnter}
-        className="hud-cut hud-label absolute bottom-[9.5%] left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 border border-white/20 bg-white/[.03] px-6 py-3 whitespace-nowrap text-[#c9ccd1] transition hover:bg-white/10 hover:text-white focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accent max-sm:bottom-[13%]"
+        className="hud-cut hud-label absolute bottom-[max(9.5%,150px)] left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 border border-white/20 bg-white/[.03] px-6 py-3 whitespace-nowrap text-[#c9ccd1] transition hover:bg-white/10 hover:text-white focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accent max-sm:bottom-[160px]"
       >
         Press <kbd className="bg-white/15 px-2 py-0.5 font-mono text-white">Enter</kbd> to open studio
       </button>
 
-      <Link
-        href="/about/"
-        className="hud-label group absolute right-[max(3vw,16px)] bottom-5 z-20 flex items-center gap-2 border border-line px-3 py-1.5 text-muted transition hover:border-line-strong hover:text-fg"
-      >
-        <i className="size-1.5 bg-accent shadow-[0_0_8px_var(--accent)]" />
-        Dev team
-        <span className="transition group-hover:translate-x-0.5">→</span>
-      </Link>
+      <Rover />
 
-      <p className="hud-label absolute inset-x-0 bottom-6 z-10 hidden text-center !text-[9.5px] leading-relaxed text-faint md:block">
+      <p className="hud-label absolute inset-x-0 bottom-[6px] z-10 hidden text-center !text-[9.5px] leading-relaxed text-faint md:block">
         Your data never leaves this device. Parsing, cleaning and training all run in this tab.
       </p>
     </section>
