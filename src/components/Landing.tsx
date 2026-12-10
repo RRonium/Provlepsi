@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useStudio } from "@/store/studio";
 import { DotLogo, LogoMark } from "./DotLogo";
 import { Gauge, TabPanel } from "./Hud";
@@ -148,6 +149,15 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
       >
         Press <kbd className="bg-white/15 px-2 py-0.5 font-mono text-white">Enter</kbd> to open studio
       </button>
+
+      <Link
+        href="/about/"
+        className="hud-label group absolute right-[max(3vw,16px)] bottom-5 z-20 flex items-center gap-2 border border-line px-3 py-1.5 text-muted transition hover:border-line-strong hover:text-fg"
+      >
+        <i className="size-1.5 bg-accent shadow-[0_0_8px_var(--accent)]" />
+        Dev team
+        <span className="transition group-hover:translate-x-0.5">→</span>
+      </Link>
 
       <p className="hud-label absolute inset-x-0 bottom-6 z-10 hidden text-center !text-[9.5px] leading-relaxed text-faint md:block">
         Your data never leaves this device. Parsing, cleaning and training all run in this tab.

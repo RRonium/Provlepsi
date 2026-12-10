@@ -233,3 +233,18 @@ input[type="range"] {
 @media (prefers-reduced-motion: reduce) {
   .sheen { animation: none; mask-position: -20% 0; }
 }
+
+/* About page: colour pass wiped in by a scan line, and the autoplay progress bar */
+@keyframes scanReveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes scanLine {
+  0% { top: 0; opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
