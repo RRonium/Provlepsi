@@ -180,7 +180,7 @@ export function About() {
           <span className="block text-[clamp(15px,1.7vw,22px)] tracking-[0.32em] text-muted">The people behind</span>
           {/* same outlined wordmark and moving sheen as the landing hero */}
           <span className="relative mt-3 block text-[clamp(44px,8vw,112px)] leading-none font-bold tracking-[0.06em] whitespace-nowrap">
-            <span className="text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.14)]">PRÓVLEPSI</span>
+            <span className="bg-[linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05))] bg-clip-text text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.32)] [filter:drop-shadow(0_0_22px_rgba(255,255,255,.12))_drop-shadow(0_6px_14px_rgba(0,0,0,.7))]">PRÓVLEPSI</span>
             <span aria-hidden className="sheen absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05))] bg-clip-text text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.7)]">
               PRÓVLEPSI
             </span>
