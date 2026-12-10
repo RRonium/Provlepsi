@@ -222,13 +222,13 @@ input[type="range"] {
 /* Light sweeping across the background wordmark */
 @keyframes sheen {
   0% { mask-position: 120% 0; }
-  45%, 100% { mask-position: -20% 0; }
+  65%, 100% { mask-position: -20% 0; }
 }
 .sheen {
   mask-image: linear-gradient(100deg, transparent 0%, transparent 38%, #000 50%, transparent 62%, transparent 100%);
   mask-size: 250% 100%;
   mask-repeat: no-repeat;
-  animation: sheen 7s cubic-bezier(.45,.05,.35,1) infinite;
+  animation: sheen 16s cubic-bezier(.4,0,.6,1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .sheen { animation: none; mask-position: -20% 0; }
