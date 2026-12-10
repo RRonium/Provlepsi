@@ -20,7 +20,7 @@ export const TEAM: Member[] = [
     name: "Sannidhya Biswas",
     primary: ["Machine Learning", "AI Engineering", "Full-Stack Dev"],
     tags: [],
-    bio: "Built the forecasting models, then the web app that brings them to your browser.",
+    bio: "Part of the team that built the models. Built the platform that brought them to you.",
     photo: `${BASE}/team/ron.jpg`,
     linkedin: "https://www.linkedin.com/in/sannidhya-biswas-2726193ab",
     github: "https://github.com/RRonium",
