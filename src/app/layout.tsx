@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Roboto_Mono, Sora } from "next/font/google";
+import { Inter_Tight, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const robotoMono = Roboto_Mono({ variable: "--font-roboto-mono", subsets: ["latin"] });
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["200", "300", "400"] });
+// Tight neo-grotesk like the reference's wordmark; Roboto Mono matches its HUD labels.
+const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin", "greek"], weight: ["300", "400", "500", "600", "700", "800"] });
 
 export const metadata: Metadata = {
   title: "Prόvlepsi AI · Time-series AutoML studio",
@@ -18,7 +18,7 @@ const themeScript = `try{var s=JSON.parse(localStorage.getItem("provlepsi-settin
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${robotoMono.variable} ${sora.variable} antialiased`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${interTight.variable} ${robotoMono.variable} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

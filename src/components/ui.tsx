@@ -226,7 +226,7 @@ export function Stat({ label, value, hint, tone }: { label: string; value: React
   return (
     <div className="hud-corners border border-line bg-panel-2/60 px-4 py-3">
       <div className="hud-label !text-[10px] text-faint">{label}</div>
-      <div className={cx("tabular mt-1 font-display text-[clamp(17px,1.5vw,22px)] font-light tracking-tight", tone === "accent" && "text-accent", tone === "good" && "text-good")}>{value}</div>
+      <div className={cx("tabular mt-1 font-display text-[clamp(17px,1.5vw,22px)] font-semibold tracking-tight", tone === "accent" && "text-accent", tone === "good" && "text-good")}>{value}</div>
       {hint && <div className="mt-0.5 text-[12px] text-muted">{hint}</div>}
     </div>
   );
@@ -240,7 +240,7 @@ export function SectionTitle({ eyebrow, title, children }: { eyebrow: string; ti
           <span className="inline-block size-1.5 bg-accent" />
           {eyebrow}
         </div>
-        <h1 className="font-display text-[28px] leading-[1.08] font-light tracking-tight text-balance sm:text-[38px]">{title}</h1>
+        <h1 className="font-display text-[28px] leading-[1.02] font-bold tracking-[-0.02em] text-balance sm:text-[38px]">{title}</h1>
       </div>
       {children}
     </div>

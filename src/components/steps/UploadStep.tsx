@@ -65,7 +65,7 @@ export function UploadStep() {
         <Badge tone="accent" className="mb-5">
           <Lock className="size-3" /> Private by design
         </Badge>
-        <h1 className="font-display text-[34px] leading-[1.06] font-light tracking-tight text-balance sm:text-[50px]">
+        <h1 className="font-display text-[34px] leading-[1.0] font-bold tracking-[-0.025em] text-balance sm:text-[50px]">
           Forecast your time series <span className="text-muted">without sending it anywhere.</span>
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
