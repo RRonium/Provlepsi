@@ -1,8 +1,8 @@
 "use client";
-import { ArrowLeft, Check, Cpu, FileCode2, Play, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, Check, Cpu, Play, SlidersHorizontal } from "lucide-react";
 import { FAMILY_LABEL, MODELS, defaultParams, type Family, type ModelSpec, type ParamSpec } from "@/lib/models";
 import { useStudio } from "@/store/studio";
-import { Badge, Button, Callout, Card, Label, NumberField, SectionTitle, cx } from "../ui";
+import { Button, Callout, Card, Label, NumberField, SectionTitle, cx } from "../ui";
 
 function ParamField({ spec, value, onChange }: { spec: ParamSpec; value: number | string | null; onChange: (v: number | string | null) => void }) {
   const num = typeof value === "number" ? value : null;
@@ -52,12 +52,6 @@ function ModelCard({ spec, disabledReason }: { spec: ModelSpec; disabledReason?:
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
             <span className="text-[14px] font-semibold">{spec.name}</span>
-            {spec.original && (
-              <Badge tone="good">
-                <FileCode2 className="size-3" /> Original script
-              </Badge>
-            )}
-            {spec.forecasts && <Badge tone="cyan">Forecasts ahead</Badge>}
           </span>
           <span className="mt-1 block text-[12.5px] leading-snug text-muted">{disabledReason ?? spec.blurb}</span>
         </span>
