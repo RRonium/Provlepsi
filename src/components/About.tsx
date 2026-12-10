@@ -66,7 +66,7 @@ function Card({ m, i, d, onPick }: { m: Member; i: number; d: number; onPick: ()
           <>
             {/* grayscale halftone base */}
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized */}
-            <img src={m.photo} alt={`${m.name}, ${m.role}`} draggable={false} className="absolute inset-0 size-full object-cover [filter:grayscale(1)_contrast(1.15)_brightness(.72)]" />
+            <img src={m.photo} alt={m.name} draggable={false} className="absolute inset-0 size-full object-cover [filter:grayscale(1)_contrast(1.15)_brightness(.72)]" />
             {/* colour pass revealed top-down by the scan line when the card becomes active */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -96,20 +96,39 @@ function Card({ m, i, d, onPick }: { m: Member; i: number; d: number; onPick: ()
         <div className="hud-label pointer-events-none absolute top-3 left-3 !text-[9px] text-white/50">
           {String(i + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}
         </div>
-        <div className="pointer-events-none absolute top-3 right-3 flex items-center gap-1.5">
-          <i className={cx("size-1.5 rounded-full", active ? "bg-accent shadow-[0_0_8px_var(--accent)]" : "bg-white/30")} />
-          <span className="hud-label !text-[9px] text-white/50">{active ? "Live" : "Idle"}</span>
-        </div>
 
         <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-4">
           <div className="hud-label flex items-center gap-2 !text-[10px] whitespace-nowrap text-white/70">
             <i className="size-2 bg-white/80" />
             Log {m.log} <span className="animate-pulse">_</span>
           </div>
-          <p className="hud-label max-w-[52%] text-right !text-[8.5px] leading-[1.35] text-white/60">{m.note}</p>
         </div>
       </div>
     </article>
+  );
+}
+
+const ICONS = {
+  LinkedIn: "M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z",
+  GitHub:
+    "M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3z",
+} as const;
+
+function Social({ href, label }: { href: string; label: keyof typeof ICONS }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      className="group hud-label inline-flex h-10 items-center gap-2.5 border border-line-strong bg-white/[.04] pr-4 pl-3 !text-[10.5px] text-fg transition hover:border-white/50 hover:bg-white/10 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent [clip-path:polygon(0_0,calc(100%-8px)_0,100%_8px,100%_100%,0_100%)]"
+    >
+      <svg viewBox="0 0 24 24" className="size-[17px] fill-current text-muted transition group-hover:text-fg" aria-hidden>
+        <path d={ICONS[label]} />
+      </svg>
+      {label}
+      <ArrowUpRight className="size-3 text-faint transition group-hover:translate-x-px group-hover:-translate-y-px group-hover:text-accent" />
+    </a>
   );
 }
 
@@ -157,10 +176,15 @@ export function About() {
 
       <header className="relative z-10 mx-auto mt-2 max-w-[1100px] px-4 text-center">
         <div className="hud-label text-faint">Crew manifest · Section 07</div>
-        <h1 className="mt-4 font-display text-[clamp(38px,7vw,96px)] leading-[.92] font-semibold tracking-[-0.035em] uppercase">
-          The people behind
-          <br />
-          <span className="bg-[linear-gradient(180deg,#e4e6e9,#6d7178)] bg-clip-text text-transparent">the forecast</span>
+        <h1 className="mt-5 font-display font-light uppercase">
+          <span className="block text-[clamp(15px,1.7vw,22px)] tracking-[0.32em] text-muted">The people behind</span>
+          {/* same outlined wordmark and moving sheen as the landing hero */}
+          <span className="relative mt-3 block text-[clamp(44px,8vw,112px)] leading-none font-bold tracking-[0.06em] whitespace-nowrap">
+            <span className="bg-[linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05))] bg-clip-text text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.32)] [filter:drop-shadow(0_0_22px_rgba(255,255,255,.12))_drop-shadow(0_6px_14px_rgba(0,0,0,.7))]">PRÓVLEPSI</span>
+            <span aria-hidden className="sheen absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05))] bg-clip-text text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.7)]">
+              PRÓVLEPSI
+            </span>
+          </span>
         </h1>
       </header>
 
@@ -201,31 +225,30 @@ export function About() {
       </div>
 
       {/* detail strip */}
-      <section aria-live="polite" className="relative z-10 mx-auto mb-14 grid max-w-[1100px] gap-6 border-y border-line px-4 py-6 sm:px-6 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-10">
+      <section aria-live="polite" className="relative z-10 mx-auto mb-14 grid max-w-[1100px] gap-6 border-y border-line px-4 py-6 sm:px-6 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
         <div className="flex items-center gap-5">
           <div className="font-mono text-[44px] leading-none tracking-tight text-fg tabular">{String(active + 1).padStart(2, "0")}</div>
-          <div>
-            <div className="text-[22px] leading-tight font-semibold tracking-tight">{m.name}</div>
-            <div className="hud-label mt-1 text-accent">{m.role}</div>
+          <div key={active} className="animate-[fadeIn_.4s_ease-out]">
+            <div className="text-[clamp(22px,2.6vw,30px)] leading-tight font-semibold tracking-tight">{m.name}</div>
+            <div className="hud-label mt-1.5 !text-[11.5px] text-accent">{m.primary.join(" · ")}</div>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {m.tags.map((f) => (
+                <span key={f} className="hud-label border border-line px-2 py-1 !text-[9.5px] text-muted">
+                  {f}
+                </span>
+              ))}
+            </div>
+            <p className="mt-3 max-w-[60ch] text-[14.5px] leading-relaxed text-muted">{m.bio}</p>
           </div>
         </div>
-        <div key={active} className="animate-[fadeIn_.4s_ease-out]">
-          <p className="max-w-[56ch] text-[14.5px] leading-relaxed text-muted">{m.bio}</p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {m.focus.map((f) => (
-              <span key={f} className="hud-label border border-line px-2 py-1 !text-[9.5px] text-muted">
-                {f}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          {m.linkedin ? (
-            <a href={m.linkedin} target="_blank" rel="noreferrer" className="hud-cut hud-label inline-flex h-10 items-center gap-2 bg-chrome bg-[linear-gradient(180deg,rgba(255,255,255,.18),transparent_55%)] px-4 !text-[11px] font-medium text-chrome-fg transition hover:brightness-110">
-              LinkedIn <ArrowUpRight className="size-3.5" />
-            </a>
+        <div className="flex flex-wrap items-center gap-2 ">
+          {m.linkedin || m.github ? (
+            <>
+              {m.linkedin && <Social href={m.linkedin} label="LinkedIn" />}
+              {m.github && <Social href={m.github} label="GitHub" />}
+            </>
           ) : (
-            <span className="hud-label inline-flex h-10 items-center border border-dashed border-line px-4 !text-[10px] text-faint">LinkedIn soon</span>
+            <span className="hud-label inline-flex h-10 items-center border border-dashed border-line px-4 !text-[10px] text-faint">Socials soon</span>
           )}
           <button onClick={() => go(-1)} aria-label="Previous member" className="grid size-10 place-items-center border border-line text-muted transition hover:border-line-strong hover:text-fg">
             <ArrowLeft className="size-4" />
@@ -234,7 +257,7 @@ export function About() {
             <ArrowRight className="size-4" />
           </button>
         </div>
-        <div className="flex gap-1.5 md:col-span-3">
+        <div className="flex gap-1.5 md:col-span-2">
           {TEAM.map((t, i) => (
             <button key={t.name} onClick={() => setActive(i)} aria-label={`Show ${t.name}`} className="relative h-[3px] flex-1 overflow-hidden bg-white/10">
               {i === active && <span key={`${active}-${paused}`} className={cx("absolute inset-0 origin-left bg-fg", paused ? "scale-x-100" : "animate-[fill_7s_linear_both]")} />}
