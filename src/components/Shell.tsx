@@ -9,7 +9,7 @@ import { EngineMenu } from "./EngineMenu";
 
 export function Logo({ onClick }: { onClick?: () => void }) {
   return (
-    <button onClick={onClick} className="flex items-center gap-2.5 text-left" aria-label="Prόvlepsi home">
+    <button onClick={onClick} className="no-glow flex items-center gap-2.5 text-left transition-opacity hover:opacity-75" aria-label="Prόvlepsi home">
       <LogoMark className="h-5 w-6" />
       <div className="leading-none">
         <div className="hud-label !text-[11.5px] font-medium whitespace-nowrap text-fg">Prόvlepsi AI</div>

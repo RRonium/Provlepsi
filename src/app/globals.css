@@ -316,7 +316,7 @@ input[type="range"] {
     transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   @media (hover: hover) {
-    button:not(:disabled):not(:has(.hud-tab)):hover,
+    button:not(:disabled):not(:has(.hud-tab)):not(.no-glow):hover,
     a[href][class*="border"]:hover,
     [role="button"]:not([aria-disabled="true"]):hover {
       box-shadow:
@@ -325,8 +325,12 @@ input[type="range"] {
         inset 0 0 18px rgba(var(--glow), 0.14);
       text-shadow: 0 0 10px rgba(var(--glow), 0.55);
     }
-    a[href]:hover {
+    a[href]:not(.no-glow):hover {
       text-shadow: 0 0 10px rgba(var(--glow), 0.6);
+    }
+    .no-glow:hover {
+      box-shadow: none;
+      text-shadow: none;
     }
     /* Cut-corner shapes clip outer shadows, so they glow from inside */
     .hud-cut:not(:disabled):hover {
