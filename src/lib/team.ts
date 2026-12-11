@@ -53,4 +53,14 @@ export const TEAM: Member[] = [
     github: "https://github.com/fkhan85",
     log: "421 V",
   },
+  {
+    name: "Naveen Boddepalli",
+    primary: ["AI/ML", "Full-Stack Dev"],
+    tags: [],
+    bio: "Built the platform making forecasting easy for you.",
+    photo: `${BASE}/team/naveen.jpg`,
+    linkedin: "https://www.linkedin.com/in/naveen-boddepalli-689056327/",
+    github: "https://github.com/Naveen-Boddepalli",
+    log: "512 N",
+  },
 ];
