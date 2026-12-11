@@ -21,6 +21,7 @@ const SECTIONS: Section[] = [
       { k: "models", v: "classical stats (ARIMA), machine learning (regressions, forests, boosting, LDA/QDA) and deep learning (LSTM, GRU, Transformer)" },
       { k: "results", v: "leaderboard, forecast charts, feature importance, a prediction playground and CSV downloads" },
       { k: "privacy", v: "your data never leaves this device: no uploads, no server, no account", tone: "ok" },
+      { k: "verify", v: "open DevTools → Network while training: no request carries your data", tone: "muted" },
       { k: "origin", v: "built for the IDEAS (ISI Kolkata) summer internship, 2026", tone: "muted" },
     ],
   },
@@ -35,28 +36,9 @@ const SECTIONS: Section[] = [
       { k: "[5] deep", v: "TensorFlow.js in a second Web Worker, WebGL backend with CPU fallback, live loss curves over Comlink" },
       { k: "[6] storage", v: "IndexedDB (idb-keyval) keeps your last 12 datasets; localStorage keeps preferences only" },
       { k: "[7] render", v: "metrics and Plotly charts drawn in the page", tone: "ok" },
+      { k: "network", v: "only GETs: the app itself, and the Pyodide runtime + Python packages from cdn.jsdelivr.net (code, cached). Your rows are never POSTed", tone: "ok" },
+      { k: "local engine", v: "optional: python python/local_server.py binds 127.0.0.1:8765 only, runs only python/models, and data goes from this tab to your own computer", tone: "accent" },
       { k: "stack", v: "Next.js 16 static export, React 19, TypeScript, Tailwind CSS 4, Zustand", tone: "muted" },
-    ],
-  },
-  {
-    id: "network",
-    cmd: "provlepsi net --audit",
-    lines: [
-      { k: "GET  app", v: "the page itself and its scripts" },
-      { k: "GET  cdn.jsdelivr.net", v: "Pyodide runtime + Python packages (code only, cached by the browser)" },
-      { k: "POST your rows", v: "never", tone: "ok" },
-      { k: "verify", v: "open DevTools → Network while training: no request carries your data", tone: "muted" },
-    ],
-  },
-  {
-    id: "local",
-    cmd: "provlepsi engine --local",
-    lines: [
-      { k: "status", v: "optional, off unless you pick it in the engine menu", tone: "muted" },
-      { k: "start", v: "python python/local_server.py" },
-      { k: "binds", v: "127.0.0.1:8765 only: not reachable from the network", tone: "ok" },
-      { k: "runs", v: "only the model files in python/models" },
-      { k: "path", v: "this tab → your own computer, nowhere else", tone: "accent" },
     ],
   },
   {
@@ -67,6 +49,7 @@ const SECTIONS: Section[] = [
       { k: "repo", v: "github.com/RRonium/Provlepsi", href: REPO, tone: "accent" },
       { k: "[1] fork", v: "fork the repo on GitHub, then git clone your fork" },
       { k: "[2] run", v: "npm install && npm run dev → http://localhost:3000" },
+      { k: "add models", v: "feel free to add your own models: drop a script in python/models (see the existing ones as templates) or a new architecture in src/engines/tf.worker.ts, and register it in src/lib/models.ts", tone: "accent" },
       { k: "[3] branch", v: "git checkout -b feat/your-idea" },
       { k: "[4] check", v: "npm run typecheck && npm run lint (and npm run test:py for Python changes)" },
       { k: "[5] commit", v: "one line: feat: / fix: / update: / chore: + a short description" },
@@ -144,7 +127,7 @@ function Report({ onClose }: { onClose: () => void }) {
           e.preventDefault();
           first.focus();
         }
-      } else if (/^[1-5]$/.test(e.key)) {
+      } else if (/^[1-3]$/.test(e.key)) {
         go(Number(e.key) - 1);
       }
     };
@@ -226,7 +209,7 @@ function Report({ onClose }: { onClose: () => void }) {
           </div>
 
           <div className="hud-label flex justify-between gap-3 border-t border-line px-3 py-2 !text-[9.5px] text-faint">
-            <span className="max-sm:hidden">← → or 1-5 switch · Esc close</span>
+            <span className="max-sm:hidden">← → or 1-3 switch · Esc close</span>
             <span className="sm:hidden">Tap outside to close</span>
             <span className="text-good">● 0 bytes sent</span>
           </div>
