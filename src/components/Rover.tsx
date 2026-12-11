@@ -43,7 +43,7 @@ function RoverSvg() {
 /** Rover that drives back and forth along the landing footer; the whole thing links to the dev team page. */
 export function Rover() {
   return (
-    <div className="pointer-events-none absolute inset-x-[max(3vw,16px)] bottom-[22px] z-20 h-[116px]">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[116px]">
       {/* ground line */}
       <div className="absolute inset-x-0 bottom-0 h-px bg-[repeating-linear-gradient(90deg,rgba(255,255,255,.22)_0_2px,transparent_2px_7px)]" />
       <Link href="/about/" aria-label="Meet the Devs" className="rover-drive group pointer-events-auto absolute bottom-[1px] flex w-[140px] flex-col items-center focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accent">

@@ -280,3 +280,4 @@ input[type="range"] {
 @media (prefers-reduced-motion: reduce) {
   .rover-drive, .rover-flip, .rover-bob, .rover-wheel, .rover-screen { animation: none; }
 }
+@keyframes blink { 50% { opacity: 0; } }

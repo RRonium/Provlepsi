@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useStudio } from "@/store/studio";
 import { DotLogo, LogoMark } from "./DotLogo";
 import { Gauge, TabPanel } from "./Hud";
+import { PrivacyChip, PrivacyTerminal } from "./PrivacyTerminal";
 import { Rover } from "./Rover";
 import { cx } from "./ui";
 
@@ -139,6 +140,9 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
         </div>
       </TabPanel>
 
+      <PrivacyTerminal className="absolute top-[calc(28%+178px)] left-[6vw] z-10 hidden w-[220px] lg:block" />
+      <PrivacyChip className="absolute top-[calc(9%+clamp(60px,14vw,220px)+14px)] left-1/2 z-10 -translate-x-1/2 lg:hidden" />
+
       <div className="hud-label absolute bottom-[calc(max(9.5%,150px)+64px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-muted max-sm:bottom-[220px]">
         ■ <b className="font-medium text-fg">{PHASES[phase.p]}</b>
       </div>
@@ -152,9 +156,6 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
 
       <Rover />
 
-      <p className="hud-label absolute inset-x-0 bottom-[6px] z-10 hidden text-center !text-[9.5px] leading-relaxed text-faint md:block">
-        Your data never leaves this device. Parsing, cleaning and training all run in this tab.
-      </p>
     </section>
   );
 }
