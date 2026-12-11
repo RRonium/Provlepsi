@@ -2,8 +2,6 @@
 
 A privacy-first time-series AutoML studio. Upload a CSV, explore it, choose how to clean it, then train and compare classical, machine-learning and deep-learning models. Parsing, preprocessing and training all happen on your device: the dataset is kept in the browser's IndexedDB and is never uploaded.
 
-Built for the IDEAS (ISI Kolkata) summer internship, 2026.
-
 ## Workflow
 
 1. **Upload**: drop a CSV (or try a synthetic sample). Recent datasets are saved in this browser only.

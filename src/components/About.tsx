@@ -270,7 +270,7 @@ export function About() {
       </section>
 
       <p className="hud-label relative z-10 mx-auto max-w-[1100px] px-4 pb-8 !text-[9.5px] leading-relaxed text-faint sm:px-6">
-        Prόvlepsi AI is built by a small team at the IDEAS, ISI Kolkata internship program. Use ← → or swipe to move between members. Every profile here is a work in progress, like every forecast.
+        Prόvlepsi AI is built by a small team. Use ← → or swipe to move between members. Every profile here is a work in progress, like every forecast.
       </p>
     </div>
   );

@@ -93,7 +93,7 @@ export function Shell({ children, onHome }: { children: ReactNode; onHome?: () =
       <footer className="border-t border-line">
         <div className="hud-label mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 !text-[9.5px] text-faint sm:px-6">
           <span>
-            Prόvlepsi AI · IDEAS, ISI Kolkata internship project ·{" "}
+            Prόvlepsi AI ·{" "}
             <Link href="/about/" className="text-muted underline-offset-4 transition hover:text-fg hover:underline">
               Dev team
             </Link>
