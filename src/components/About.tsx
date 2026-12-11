@@ -127,7 +127,7 @@ function Social({ href, label }: { href: string; label: keyof typeof ICONS }) {
         <path d={ICONS[label]} />
       </svg>
       {label}
-      <ArrowUpRight className="size-3 text-faint transition group-hover:translate-x-px group-hover:-translate-y-px group-hover:text-accent" />
+      <ArrowUpRight className="size-3 text-faint max-sm:hidden transition group-hover:translate-x-px group-hover:-translate-y-px group-hover:text-accent" />
     </a>
   );
 }
@@ -250,12 +250,14 @@ export function About() {
           ) : (
             <span className="hud-label inline-flex h-10 items-center border border-dashed border-line px-4 !text-[10px] text-faint">Socials soon</span>
           )}
+          <div className="flex gap-2">
           <button onClick={() => go(-1)} aria-label="Previous member" className="grid size-10 place-items-center border border-line text-muted transition hover:border-line-strong hover:text-fg">
             <ArrowLeft className="size-4" />
           </button>
           <button onClick={() => go(1)} aria-label="Next member" className="grid size-10 place-items-center border border-line text-muted transition hover:border-line-strong hover:text-fg">
             <ArrowRight className="size-4" />
           </button>
+          </div>
         </div>
         <div className="flex gap-1.5 md:col-span-2">
           {TEAM.map((t, i) => (
