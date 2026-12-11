@@ -14,7 +14,7 @@ export type Member = {
   log: string;
 };
 
-// Slots 3-4 are samples: swap in real names, tags, photos (public/team/*.jpg) and socials.
+// Slot 4 is a sample: swap in real names, tags, photos (public/team/*.jpg) and socials.
 export const TEAM: Member[] = [
   {
     name: "Sannidhya Biswas",
@@ -35,6 +35,15 @@ export const TEAM: Member[] = [
     linkedin: "https://www.linkedin.com/in/himanshu-kumar-4398212a5/",
     log: "289 G",
   },
-  { name: "Member 03", primary: ["Main domain"], tags: ["Sample tag"], bio: "Sample bio. One line on what this member built.", log: "567 G" },
+  {
+    name: "Abhishek Aryan",
+    primary: ["AI Researcher"],
+    tags: [],
+    bio: "Part of the research team behind the AI driving Provlepsi's predictions.",
+    photo: `${BASE}/team/abhishek.jpg`,
+    linkedin: "https://www.linkedin.com/in/abhi-eversor/",
+    github: "https://github.com/Abhi-eversor",
+    log: "567 G",
+  },
   { name: "Member 04", primary: ["Main domain"], tags: ["Sample tag"], bio: "Sample bio. One line on what this member built.", log: "314 F" },
 ];
