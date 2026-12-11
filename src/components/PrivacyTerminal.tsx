@@ -3,45 +3,39 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { createPortal } from "react-dom";
 import { cx } from "./ui";
 
-type Line = { k?: string; v: string; tone?: "ok" | "accent" | "muted" | "fg" };
+type Line = { k?: string; v: string; href?: string; tone?: "ok" | "accent" | "muted" | "fg" };
 type Section = { id: string; cmd: string; lines: Line[] };
 
+const REPO = "https://github.com/RRonium/Provlepsi";
+
 // Every line here is checked against the code: csv.ts / preprocess.ts (parse, clean),
-// workers/pyodide.worker.mjs (Python models), engines/tf.worker.ts (deep models),
-// lib/storage.ts (IndexedDB), store/studio.ts (localStorage), python/local_server.py.
+// workers/pyodide.worker.mjs + python/provlepsi_runner.py (Python models), engines/tf.worker.ts
+// (deep models), lib/storage.ts (IndexedDB), store/studio.ts (localStorage), python/local_server.py.
 const SECTIONS: Section[] = [
   {
-    id: "summary",
-    cmd: "provlepsi privacy --summary",
+    id: "info",
+    cmd: "provlepsi --about",
     lines: [
-      { v: "Your data never leaves this device.", tone: "fg" },
-      { k: "uploads to a server", v: "0", tone: "ok" },
-      { k: "backend / database", v: "none", tone: "ok" },
-      { k: "account or sign-in", v: "not needed", tone: "ok" },
-      { k: "analytics / trackers", v: "none", tone: "ok" },
-      { k: "where it all runs", v: "this browser tab", tone: "accent" },
+      { v: "Prόvlepsi AI: a privacy-first time-series AutoML studio.", tone: "fg" },
+      { k: "what it does", v: "upload a CSV, explore it, choose how to clean it, then train and compare forecasting models side by side" },
+      { k: "models", v: "classical stats (ARIMA), machine learning (regressions, forests, boosting, LDA/QDA) and deep learning (LSTM, GRU, Transformer)" },
+      { k: "results", v: "leaderboard, forecast charts, feature importance, a prediction playground and CSV downloads" },
+      { k: "privacy", v: "your data never leaves this device: no uploads, no server, no account", tone: "ok" },
+      { k: "origin", v: "built for the IDEAS (ISI Kolkata) summer internship, 2026", tone: "muted" },
     ],
   },
   {
-    id: "pipeline",
-    cmd: "provlepsi trace --pipeline",
+    id: "execution",
+    cmd: "provlepsi trace --execution",
     lines: [
-      { k: "[1] read", v: "file opened from your disk by the browser" },
-      { k: "[2] parse", v: "CSV parsed in JavaScript (PapaParse)" },
-      { k: "[3] clean", v: "fill gaps, scale, split: in-tab JavaScript" },
-      { k: "[4] classic", v: "ARIMA, regressions, forests, LDA/QDA: Python (pandas, scikit-learn, statsmodels) on Pyodide WebAssembly, in a Web Worker" },
-      { k: "[5] deep", v: "LSTM, GRU, Bi-LSTM, Transformer: TensorFlow.js in a Web Worker (WebGL or CPU)" },
-      { k: "[6] results", v: "metrics and charts drawn in the page", tone: "ok" },
-    ],
-  },
-  {
-    id: "storage",
-    cmd: "provlepsi storage --ls",
-    lines: [
-      { k: "IndexedDB", v: "provlepsi / datasets: the last 12 files you opened, so you can reopen them" },
-      { k: "localStorage", v: "provlepsi-settings: preferences only (theme, engine)" },
-      { k: "location", v: "this browser profile on this device", tone: "ok" },
-      { k: "erase", v: "delete a dataset in Upload, or clear this site's data in your browser", tone: "muted" },
+      { k: "[1] read", v: "File.text() reads the CSV from your disk inside the browser" },
+      { k: "[2] parse", v: "PapaParse on the main thread; column types and date formats inferred in TypeScript" },
+      { k: "[3] clean", v: "missing values, outlier clipping, encoding, scaling and a chronological train/test split; limits fit on the training window only" },
+      { k: "[4] python", v: "Pyodide (CPython on WebAssembly) in a Web Worker runs pandas, scikit-learn and statsmodels; the model scripts are fed UI values by in-memory AST rewriting" },
+      { k: "[5] deep", v: "TensorFlow.js in a second Web Worker, WebGL backend with CPU fallback, live loss curves over Comlink" },
+      { k: "[6] storage", v: "IndexedDB (idb-keyval) keeps your last 12 datasets; localStorage keeps preferences only" },
+      { k: "[7] render", v: "metrics and Plotly charts drawn in the page", tone: "ok" },
+      { k: "stack", v: "Next.js 16 static export, React 19, TypeScript, Tailwind CSS 4, Zustand", tone: "muted" },
     ],
   },
   {
@@ -63,6 +57,21 @@ const SECTIONS: Section[] = [
       { k: "binds", v: "127.0.0.1:8765 only: not reachable from the network", tone: "ok" },
       { k: "runs", v: "only the model files in python/models" },
       { k: "path", v: "this tab → your own computer, nowhere else", tone: "accent" },
+    ],
+  },
+  {
+    id: "contribute",
+    cmd: "provlepsi contribute",
+    lines: [
+      { v: "Prόvlepsi is open source. Issues and pull requests are welcome.", tone: "fg" },
+      { k: "repo", v: "github.com/RRonium/Provlepsi", href: REPO, tone: "accent" },
+      { k: "[1] fork", v: "fork the repo on GitHub, then git clone your fork" },
+      { k: "[2] run", v: "npm install && npm run dev → http://localhost:3000" },
+      { k: "[3] branch", v: "git checkout -b feat/your-idea" },
+      { k: "[4] check", v: "npm run typecheck && npm run lint (and npm run test:py for Python changes)" },
+      { k: "[5] commit", v: "one line: feat: / fix: / update: / chore: + a short description" },
+      { k: "[6] pr", v: "push your branch and open a pull request against main" },
+      { k: "note", v: "the original model scripts in python/models are hash-pinned: build on them, don't edit them", tone: "muted" },
     ],
   },
 ];
@@ -107,6 +116,10 @@ function Report({ onClose }: { onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  useEffect(() => {
+    tabs.current[tab]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [tab]);
+
   const go = useCallback((i: number) => {
     const t = (i + SECTIONS.length) % SECTIONS.length;
     setTab(t);
@@ -121,7 +134,7 @@ function Report({ onClose }: { onClose: () => void }) {
         onClose();
       } else if (e.key === "Tab" && box.current) {
         // keep focus inside the window
-        const f = box.current.querySelectorAll<HTMLElement>("button");
+        const f = box.current.querySelectorAll<HTMLElement>("button, a[href]");
         const first = f[0],
           last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) {
@@ -144,7 +157,7 @@ function Report({ onClose }: { onClose: () => void }) {
       <div ref={box} role="dialog" aria-modal="true" aria-labelledby="privacy-title" className="relative flex max-h-[min(640px,92svh)] w-full max-w-[760px] flex-col pt-[19px] text-fg">
         <div className="hud-tab hud-label absolute top-0 -left-px flex h-[19px] items-center gap-1.5 bg-[color-mix(in_srgb,var(--fg)_14%,transparent)] pr-6 pl-2 !text-[10px] text-fg">
           <span className="text-accent">⌐</span>
-          <span id="privacy-title">Privacy report · local_only</span>
+          <span id="privacy-title">Prόvlepsi terminal · local_only</span>
         </div>
         <div className="hud-corners flex min-h-0 flex-1 flex-col border border-white/25 bg-[#08090a] shadow-[0_30px_120px_rgba(0,0,0,.8)]">
           <div className="flex items-stretch border-b border-line">
@@ -175,7 +188,7 @@ function Report({ onClose }: { onClose: () => void }) {
                 </button>
               ))}
             </div>
-            <button onClick={onClose} aria-label="Close privacy report" className="hud-label flex shrink-0 items-center gap-2 border-l border-line px-3.5 !text-[10px] text-muted transition hover:bg-white/10 hover:text-fg focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-accent">
+            <button onClick={onClose} aria-label="Close terminal" className="hud-label flex shrink-0 items-center gap-2 border-l border-line px-3.5 !text-[10px] text-muted transition hover:bg-white/10 hover:text-fg focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-accent">
               <kbd className="max-sm:hidden bg-white/10 px-1.5 py-0.5 font-mono">Esc</kbd>✕
             </button>
           </div>
@@ -190,7 +203,15 @@ function Report({ onClose }: { onClose: () => void }) {
               {sec.lines.slice(0, Math.max(0, shown - 1)).map((l, i) => (
                 <div key={sec.id + i} className="grid animate-[fadeIn_.25s_ease-out] gap-x-4 sm:grid-cols-[180px_1fr]">
                   {l.k ? <span className="text-faint">{l.k}</span> : null}
-                  <span className={cx(l.tone ? TONE[l.tone] : "text-muted", !l.k && "sm:col-span-2")}>{l.v}</span>
+                  <span className={cx(l.tone ? TONE[l.tone] : "text-muted", !l.k && "sm:col-span-2")}>
+                    {l.href ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-4 hover:decoration-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                        {l.v} ↗
+                      </a>
+                    ) : (
+                      l.v
+                    )}
+                  </span>
                 </div>
               ))}
             </div>
