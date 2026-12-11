@@ -14,7 +14,6 @@ export type Member = {
   log: string;
 };
 
-// Slot 4 is a sample: swap in real names, tags, photos (public/team/*.jpg) and socials.
 export const TEAM: Member[] = [
   {
     name: "Sannidhya Biswas",
@@ -45,5 +44,13 @@ export const TEAM: Member[] = [
     github: "https://github.com/Abhi-eversor",
     log: "567 G",
   },
-  { name: "Member 04", primary: ["Main domain"], tags: ["Sample tag"], bio: "Sample bio. One line on what this member built.", log: "314 F" },
+  {
+    name: "Faraz Ahmad",
+    primary: ["Deep Learning", "Computer Vision", "Medical Imaging"],
+    tags: [],
+    bio: "Part of the team behind the Deep Learning and Computer Vision work in Provlepsi.",
+    linkedin: "https://www.linkedin.com/in/farazahmadverse",
+    github: "https://github.com/fkhan85",
+    log: "421 V",
+  },
 ];
