@@ -297,3 +297,43 @@ input[type="range"] {
     cursor: not-allowed;
   }
 }
+
+/* Hover glow: soft light bloom on every interactive element */
+:root,
+[data-theme="light"] {
+  --glow: 226, 85, 26;
+}
+[data-theme="dark"] {
+  --glow: 235, 238, 243;
+}
+@layer base {
+  button,
+  a[href],
+  [role="button"],
+  summary {
+    transition-property: color, background-color, border-color, box-shadow, text-shadow, transform, filter;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (hover: hover) {
+    button:not(:disabled):not(:has(.hud-tab)):hover,
+    a[href][class*="border"]:hover,
+    [role="button"]:not([aria-disabled="true"]):hover {
+      box-shadow:
+        0 0 0 1px rgba(var(--glow), 0.35),
+        0 0 28px -2px rgba(var(--glow), 0.5),
+        inset 0 0 18px rgba(var(--glow), 0.14);
+      text-shadow: 0 0 10px rgba(var(--glow), 0.55);
+    }
+    a[href]:hover {
+      text-shadow: 0 0 10px rgba(var(--glow), 0.6);
+    }
+    /* Cut-corner shapes clip outer shadows, so they glow from inside */
+    .hud-cut:not(:disabled):hover {
+      border-color: rgba(var(--glow), 0.6);
+      box-shadow:
+        inset 0 0 0 1px rgba(var(--glow), 0.25),
+        inset 0 0 26px rgba(var(--glow), 0.22);
+    }
+  }
+}
