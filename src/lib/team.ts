@@ -49,6 +49,7 @@ export const TEAM: Member[] = [
     primary: ["Deep Learning", "Computer Vision", "Medical Imaging"],
     tags: [],
     bio: "Part of the team behind the Deep Learning and Computer Vision work in Provlepsi.",
+    photo: `${BASE}/team/faraz.jpg`,
     linkedin: "https://www.linkedin.com/in/farazahmadverse",
     github: "https://github.com/fkhan85",
     log: "421 V",
