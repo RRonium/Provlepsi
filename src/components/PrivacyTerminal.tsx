@@ -22,7 +22,6 @@ const SECTIONS: Section[] = [
       { k: "results", v: "leaderboard, forecast charts, feature importance, a prediction playground and CSV downloads" },
       { k: "privacy", v: "your data never leaves this device: no uploads, no server, no account", tone: "ok" },
       { k: "verify", v: "open DevTools → Network while training: no request carries your data", tone: "muted" },
-      { k: "origin", v: "built for the IDEAS (ISI Kolkata) summer internship, 2026", tone: "muted" },
     ],
   },
   {
