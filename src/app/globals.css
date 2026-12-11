@@ -281,3 +281,19 @@ input[type="range"] {
   .rover-drive, .rover-flip, .rover-bob, .rover-wheel, .rover-screen { animation: none; }
 }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* Tailwind v4 dropped the pointer cursor on buttons; restore it site-wide */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
