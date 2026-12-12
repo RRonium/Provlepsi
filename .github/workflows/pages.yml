@@ -26,7 +26,7 @@ jobs:
           node-version: 22
           cache: npm
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - run: npm ci
       # base_path is "/Provlepsi" for https://rronium.github.io/Provlepsi/
       # (or empty if a custom domain is set), so links, workers and the
