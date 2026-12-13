@@ -23,7 +23,7 @@
     "papaparse": "^5.7.1",
     "plotly.js-dist-min": "^4.3.0",
     "react": "19.3.1",
-    "react-dom": "19.3.0",
+    "react-dom": "19.3.1",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
